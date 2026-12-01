@@ -6,4 +6,3 @@ content:
     path: _data/site.yml
     fields:
       - { name: title, label: Name (Browser-Tab), type: string }
-      - { name: place, label: Ort unten, type: string }
