@@ -1,0 +1,9 @@
+# Pages CMS – https://app.pagescms.org (Login mit GitHub, Repo hxbaer/vonturicum wählen)
+content:
+  - name: site
+    label: Landingpage
+    type: file
+    path: _data/site.yml
+    fields:
+      - { name: title, label: Name (Browser-Tab), type: string }
+      - { name: place, label: Ort unten, type: string }

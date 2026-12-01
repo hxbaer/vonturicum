@@ -1,0 +1,10 @@
+# Jekyll-Konfiguration für Von Turicum (GitHub Pages).
+# Texte in _data/site.yml (Pages CMS).
+title: Von Turicum
+# Die Seite liegt unter https://hxbaer.github.io/vonturicum/ – bei eigener Domain baseurl auf "" setzen.
+baseurl: /vonturicum
+url: https://hxbaer.github.io
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
