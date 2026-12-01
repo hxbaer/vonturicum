@@ -5,7 +5,7 @@ layout: null
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>{{ site.data.site.title }}</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#030304">
@@ -14,7 +14,7 @@ layout: null
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}?v={{ site.time | date: '%s' }}">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#030304}
+html,body{height:100%;width:100%;background:#030304;overflow:hidden;overscroll-behavior:none;touch-action:none;position:fixed;top:0;left:0}
 body{background:radial-gradient(ellipse at 50% 42%,#1a1b1f 0%,#08080a 55%,#030304 100%) fixed #030304;overflow:hidden;-webkit-text-size-adjust:100%}
 main{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}
 .mark{position:relative;width:150px;max-width:34vw}
@@ -47,6 +47,7 @@ h1 svg{display:block;height:22px;width:auto}
 (function(){var c=document.getElementById('crest');if(!c)return;
 function go(){c.classList.remove('go');void c.offsetWidth;c.classList.add('go');}
 c.addEventListener('click',go);
+['touchmove','gesturestart','gesturechange','wheel'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
 c.addEventListener('animationend',function(e){if(e.animationName==='sweep')c.classList.remove('go');});})();
 </script>
 </body>
