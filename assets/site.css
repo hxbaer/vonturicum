@@ -12,10 +12,6 @@ main{position:fixed;inset:0;display:flex;align-items:center;justify-content:cent
   filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
 h1{position:absolute;left:0;right:0;top:calc(50% + var(--cw) * .601 + 34px);line-height:0;opacity:0;animation:fade 2s ease 1.4s forwards}
 h1 .word{height:clamp(20px,3.6vw,29px);width:auto}
-.tag{margin-top:18px;font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:#6c6f75;padding-left:.5em;
-  opacity:0;animation:fade 2s ease 2.4s forwards}
-.tag a{color:inherit;text-decoration:none}
-  padding-left:.6em;opacity:0;animation:fade 2s ease 3.2s forwards}
 .crest img{width:100%;height:auto;display:block}
 /* Schimmer: Lichtband läuft von oben nach unten, nur innerhalb der Wappenform */
 .shine{position:absolute;inset:0;overflow:hidden;pointer-events:none;
