@@ -8,7 +8,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px)}
 main{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center}
 :root{--cw:min(150px,34vw)}
-.crest{width:var(--cw);height:auto;opacity:0;animation:rise 2.4s cubic-bezier(.2,.7,.2,1) .2s forwards;
+.crest{position:relative;display:block;width:var(--cw);line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;animation:rise 2.4s cubic-bezier(.2,.7,.2,1) .2s forwards;
   filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
 h1{position:absolute;left:0;right:0;top:calc(50% + var(--cw) * .601 + 34px);line-height:0;opacity:0;animation:fade 2s ease 1.4s forwards}
 h1 .word{height:clamp(20px,3.6vw,29px);width:auto}
@@ -17,6 +17,15 @@ h1 .word{height:clamp(20px,3.6vw,29px);width:auto}
 .tag a{color:inherit;text-decoration:none}
 footer{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:0 0 30px;font-size:11px;letter-spacing:.6em;text-transform:uppercase;color:#8b8e94;
   padding-left:.6em;opacity:0;animation:fade 2s ease 3.2s forwards}
+.crest img{width:100%;height:auto;display:block}
+/* Schimmer: Lichtband läuft von oben nach unten, nur innerhalb der Wappenform */
+.shine{position:absolute;inset:0;overflow:hidden;pointer-events:none;
+  -webkit-mask:url(../images/wappen.png) center/100% 100% no-repeat;mask:url(../images/wappen.png) center/100% 100% no-repeat}
+.shine:before{content:"";position:absolute;left:-30%;right:-30%;top:0;height:75%;
+  background:linear-gradient(162deg,transparent 22%,rgba(255,255,255,.06) 38%,rgba(255,255,255,.5) 50%,rgba(255,255,255,.06) 62%,transparent 78%);
+  mix-blend-mode:screen;transform:translateY(-100%);opacity:0}
+.crest:hover .shine:before,.crest.go .shine:before{animation:sweep 1.4s ease-in-out}
+@keyframes sweep{0%{transform:translateY(-100%);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(140%);opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes fade{to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.crest,h1,footer{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.crest,h1,footer{animation:none;opacity:1}.crest:hover .shine:before,.crest.go .shine:before{animation:none}}
